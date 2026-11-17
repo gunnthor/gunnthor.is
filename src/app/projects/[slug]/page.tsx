@@ -96,7 +96,7 @@ export default async function CasePage({ params }: Props) {
                 ))}
               </ul>
             </section>
-            {repo ? (
+            {repo && project.repo ? (
               <section>
                 <h2 className="meta">Repository</h2>
                 <dl className="facts">

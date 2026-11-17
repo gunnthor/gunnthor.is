@@ -60,7 +60,8 @@ export type Project = {
   statusNote?: string;
   /** Two to four short, checkable facts. */
   facts: { label: string; value: string }[];
-  repo: string;
+  /** Public source URL, omitted when the repository is private. */
+  repo?: string;
   live?: string;
   placement: Placement;
   /**
@@ -421,6 +422,53 @@ export const projects: Project[] = [
     live: "https://www.memeguessr.com",
     placement: null,
   },
+  {
+    slug: "cs2-performance-analyzer",
+    title: "CS2 Performance Analyzer",
+    altTitle: "CS2 Performance Analytics",
+    kind: "Game analytics",
+    tagline:
+      "A Counter-Strike 2 dashboard that turns match recordings into performance statistics and round replays.",
+    summary:
+      "A scoreboard says how a match ended, but very little about how it went. Demo files contain the rounds, duels and decisions behind the result, if you can turn them into something readable.",
+    built:
+      "A demo importer and dashboard with match history, per-map results, aim and utility statistics, opening duels, trades and clutches. A top-down replay lets you follow a round player by player, with routes, grenades and the bomb. Optional Steam and FACEIT connections add match discovery and ELO tracking.",
+    interesting:
+      "The numbers have to survive being checked. When Valve's match summary is available, computed scoreboard totals are compared against it before a match earns a Verified badge. The database stores counts and derives rates when queried, so filtering across matches keeps the weighting right. Even the replay's map comes from the demos: it builds up from the places players actually walked.",
+    insight:
+      "Scoreboard totals are checked against Valve's match summary, and replay maps are drawn from the demos themselves.",
+    stack: ["Next.js", "TypeScript", "SQLite", "demoparser2"],
+    status: "Live",
+    facts: [
+      { label: "Input", value: "CS2 match demos" },
+      { label: "Replay", value: "Player routes and utility" },
+      { label: "Integrations", value: "Steam and FACEIT" },
+    ],
+    live: "https://cs.gunnthor.is",
+    placement: "brief",
+    decisions: [
+      {
+        title: "A badge earned by comparison",
+        body: "A Valve match gets a Verified badge only when computed kills, assists, deaths, headshots and score match Valve's own summary. Without that comparison, the dashboard does not claim the match is verified.",
+        source: "README, What you get",
+      },
+      {
+        title: "Store counts, calculate rates",
+        body: "The database keeps additive counters for each player, match and side. Rates such as average damage per round are calculated from those counters when read, so a short match does not carry the same weight as a long one and formula changes do not require parsing every demo again.",
+        source: "ARCHITECTURE.md, D3. Store counters, derive rates",
+      },
+      {
+        title: "A bad demo fails its own job",
+        body: "Each demo is parsed in a separate, short-lived process after a malformed file was found to crash the native parser. That keeps one failed import from taking down the worker, while the web app reads the shared database without doing the parsing itself.",
+        source: "ARCHITECTURE.md, Overview; D4. Parse in a child process",
+      },
+      {
+        title: "The map is made of footsteps",
+        body: "The replay draws its map from the places players walked across imported demos, without bundling Valve's radar artwork. More demos fill in more of the layout. The limits are explicit: unvisited areas are missing, and maps with multiple floors are drawn flat.",
+        source: "README, The map in the round replay; ARCHITECTURE.md, D8. No bundled Valve artwork; the map is drawn from the demos",
+      },
+    ],
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -438,7 +486,7 @@ export function hasCasePage(project: Project): boolean {
 export const caseProjects = projects.filter(hasCasePage);
 
 /** Slugs that have a case page, for links that must not 404. */
-export type CaseSlug = "sagas-of-blood-and-fire" | "iceland-live" | "vindur" | "nafnaval" | "spinpage" | "fasteign";
+export type CaseSlug = "sagas-of-blood-and-fire" | "iceland-live" | "vindur" | "nafnaval" | "spinpage" | "fasteign" | "cs2-performance-analyzer";
 
 export function byPlacement(placement: Exclude<Placement, null>): Project[] {
   return projects.filter((project) => project.placement === placement);

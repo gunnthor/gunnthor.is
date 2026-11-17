@@ -46,7 +46,7 @@ site is a curated selection, not a mirror of the account.
 | `stack` | Main technologies, most significant first. Three or four. |
 | `status`, `statusNote` | `Live` or `In progress`, plus an optional qualifier such as "Not publicly launched". |
 | `facts` | Two or three short, checkable rows. Under about 30 characters each. |
-| `repo`, `live` | GitHub URL (organisation repos work). Live URL only if it is public. |
+| `repo`, `live` | Optional public GitHub URL (organisation repos work); omit for private source. Live URL only if it is public. |
 | `placement` | See above. |
 | `decisions` | `{ title, body, source }`. `source` is the README section. |
 | `syncGithub` | `false` to keep a repo out of the metadata sync. |

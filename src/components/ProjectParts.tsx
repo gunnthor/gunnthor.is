@@ -49,7 +49,7 @@ export function ProjectActions({ project, caseLink = true }: { project: Project;
           <span className="sr-only">: {project.title}</span>
         </Link>
       ) : null}
-      <External href={project.repo} label="Source" project={project} />
+      {project.repo ? <External href={project.repo} label="Source" project={project} /> : null}
     </div>
   );
 }

@@ -86,7 +86,7 @@ async function main() {
   let failures = 0;
 
   for (const project of projects) {
-    if (project.syncGithub === false) continue;
+    if (project.syncGithub === false || !project.repo) continue;
     const name = repoName(project.repo);
     if (!name) {
       console.warn(`skip ${project.slug}: not a GitHub URL`);
