@@ -27,7 +27,7 @@ const geistMono = localFont({
   adjustFontFallback: false,
 });
 
-const title = `${site.name} · Maps and tools from Iceland's public data`;
+const title = `${site.name} · Curious ideas. Working software.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f2f0e9",
+  themeColor: "#fafbf9",
   colorScheme: "light",
 };
 

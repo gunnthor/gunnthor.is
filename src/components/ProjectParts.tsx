@@ -32,7 +32,7 @@ export function Facts({ project }: { project: Project }) {
 function External({ href, label, project }: { href: string; label: string; project: Project }) {
   return (
     <a href={href} className="action" target="_blank" rel="noopener noreferrer">
-      {label} <span aria-hidden="true">↗</span>
+      {label}
       <span className="sr-only">: {project.title} (opens in a new tab)</span>
     </a>
   );
@@ -45,7 +45,7 @@ export function ProjectActions({ project, caseLink = true }: { project: Project;
       {project.live ? <External href={project.live} label="Live site" project={project} /> : null}
       {caseLink && hasCasePage(project) ? (
         <Link href={`/projects/${project.slug}`} className="action action--next">
-          Case notes <span aria-hidden="true">→</span>
+          Project notes
           <span className="sr-only">: {project.title}</span>
         </Link>
       ) : null}

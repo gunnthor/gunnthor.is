@@ -40,11 +40,10 @@ export const site = {
   url: "https://www.gunnthor.is",
   location: "Iceland",
   role: "Data migration · AI experiments · Software",
-  /** DRAFT: hero headline. The tail keeps the claim honest about the non-data projects. */
-  headline: "Maps and tools built on Iceland's public data,",
-  headlineTail: "and a\u00a0few experiments.",
+  headline: "Curious ideas.",
+  headlineTail: "Working software.",
   /** DRAFT: hero supporting line. Generic on purpose: never name an employer or clients. */
-  lede: "By day I work in data migration and integration. In my spare time I build things with public data, and use them as an excuse to experiment with AI.",
+  lede: "I'm Gunnþór. I work with data, explore AI, and turn questions into maps, useful tools, and the occasional game.",
   about: [
     "I spend my working life moving data between systems that were never meant to talk to each other: reconciling shapes, chasing down the records that do not fit, and making sure nothing quietly disappears in transit.",
     "Outside that, I build small things properly. Most of what is here started as a question I could not answer by searching, so I built the thing that answers it. I like projects where the hard part is the data model rather than the framework, and I would rather ship something narrow and finished than broad and vague.",

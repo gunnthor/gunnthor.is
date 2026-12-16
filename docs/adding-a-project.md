@@ -21,9 +21,9 @@ site is a curated selection, not a mirror of the account.
 
 1. Copy an existing entry in `projects.ts` and fill in every field (table below).
    Array order is the numbering and the index order.
-2. Choose `placement`: `"flagship"` (large plate with a screenshot, keep it to
-   three), `"feature"` (half-width inset, two), `"brief"` (text row) or `null`
-   (index only).
+2. Choose `placement`: `"flagship"` or `"feature"` for the screenshot gallery,
+   `"brief"` for a compact workbench row, or `null` for the index only. The first
+   gallery project gets the full-width feature treatment; the rest form pairs.
 3. Add `decisions` only when you have at least three verified ones. That is what
    gives a project its own page at `/projects/[slug]`.
 4. Add a screenshot if the project is a flagship or feature (see below).
@@ -87,9 +87,9 @@ pyftsubset lim.ttf --flavor=woff2 --layout-features='*' --output-file=Newsreader
 
 ## Site-wide text
 
-Headline, lede, About paragraphs, the three "habits", role line and social
-links live in [`src/content/site.ts`](../src/content/site.ts). Each habit must
-point at a documented project decision.
+Headline, lede, About paragraphs, role line and social links live in
+[`src/content/site.ts`](../src/content/site.ts). That file also retains the
+documented migration habits for future use; they are not on the homepage.
 
 ## The email address
 

@@ -44,9 +44,8 @@ export function HeroMap() {
         </svg>
       </PlayOnce>
       <figcaption>
-        <span>Iceland in {total} dots, about {KM2_PER_DOT} km² each.</span>{" "}
-        <span>Each row starts as a count of its land, then moves to where that land is.</span>{" "}
-        <span className="hm-source">Coastline: Natural Earth, public domain.</span>
+        <span>{total} dots. One place to call home.</span>
+        <span className="sr-only"> Each dot represents about {KM2_PER_DOT} km². Coastline: Natural Earth, public domain.</span>
       </figcaption>
     </figure>
   );

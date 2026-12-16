@@ -10,16 +10,12 @@ export function SiteHeader() {
           <span className="wordmark-glyph" aria-hidden="true">
             {Array.from({ length: 9 }, (_, i) => <i key={i} />)}
           </span>
-          <span>
-            {site.shortName}
-            <span className="wordmark-rest"> Karl Rafnsson</span>
-          </span>
+          <span>gunnthor<span className="wordmark-rest">.is</span></span>
         </Link>
         <nav aria-label="Primary">
           <ul className="nav">
             <li><NavLink href="/projects">Projects</NavLink></li>
             <li><Link href="/#about">About</Link></li>
-            <li><Link href="/#contact">Contact</Link></li>
             <li>
               <a href={site.links.github} className="nav-github" target="_blank" rel="noopener noreferrer">
                 GitHub<span className="sr-only"> (opens in a new tab)</span>

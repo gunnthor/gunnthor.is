@@ -13,9 +13,9 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const project = getProject((await params).slug)!;
   return new ImageResponse(
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", backgroundColor: "#f2f0e9", padding: "60px 64px", fontFamily: "Newsreader", color: "#16181b" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", backgroundColor: "#fafbf9", padding: "60px 64px", fontFamily: "Newsreader", color: "#202820" }}>
       <div style={{ display: "flex", gap: 28, fontFamily: "Geist Mono", fontSize: 19, letterSpacing: 1, color: "#5a5e63" }}>
-        <span style={{ color: "#b8321a" }}>{projectNumber(project)}</span>
+        <span style={{ color: "#40634a" }}>{projectNumber(project)}</span>
         <span>CASE NOTES</span>
         <span>{project.kind.toUpperCase()}</span>
       </div>
