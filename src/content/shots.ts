@@ -1,8 +1,9 @@
 import type { ComponentType } from "react";
 import type { StaticImageData } from "next/image";
-import { FasteignIllustration } from "@/components/FasteignIllustration";
 import cs2 from "./shots/cs2.webp";
 import cs2Detail from "./shots/cs2-detail.webp";
+import fasteign from "./shots/fasteign.webp";
+import fasteignDetail from "./shots/fasteign-detail.webp";
 import icelandLive from "./shots/iceland-live.webp";
 import icelandLiveDetail from "./shots/iceland-live-detail.webp";
 import nafnaval from "./shots/nafnaval.webp";
@@ -19,9 +20,9 @@ import vindurDetail from "./shots/vindur-detail.webp";
  * 1440 × 900 and 2× density. `detail` is a square crop of the same capture,
  * art-directed for narrow screens.
  *
- * Three projects have no screenshot. Fasteign shows a schematic of its map
- * and valuation instead, MemeGuessr's game screen shows third-party meme
- * images, and Landlíf's pages carry the organisation's photography.
+ * Two projects have no screenshot: MemeGuessr's game screen shows
+ * third-party meme images, and Landlíf's pages carry the organisation's
+ * photography.
  */
 export type Shot = {
   wide: StaticImageData;
@@ -48,6 +49,14 @@ export const shots: Partial<Record<string, Shot>> = {
     alt: "The CS2 Analytics front page: the headline ‘Drop a demo. Watch every round. Know what to fix.’ beside a Sign in through Steam button, and a preview of the round replay with blue and orange players spread across a top-down map between bombsites A and B.",
     captured: "2026-12-24",
     note: "Signed-out front page",
+  },
+  fasteign: {
+    wide: fasteign,
+    detail: fasteignDetail,
+    alt: "Fasteign's front page: the postcode areas of the Reykjavík capital region shaded by median sale price per square metre, a search bar and time and property-type filters on the left, and a market panel on the right with a median of 813 þús. kr. per m² from 4,919 sales over the past year above a price trend chart.",
+    captured: "2026-12-24",
+    credit: "©\u00a0OpenStreetMap | Mörk: Reykjavíkurborg / LUKR · Byggt á gögnum frá Byggðastofnun",
+    note: "Icelandic interface. Signed-out front page",
   },
   "iceland-live": {
     wide: icelandLive,
@@ -81,10 +90,8 @@ export const shots: Partial<Record<string, Shot>> = {
   },
 };
 
-/** Labelled illustrations for projects whose screenshots cannot be published. */
-export const illustrations: Partial<Record<string, { Component: ComponentType; caption: string[] }>> = {
-  fasteign: {
-    Component: FasteignIllustration,
-    caption: ["Illustration, not a screenshot", "Shapes and values are not real data"],
-  },
-};
+/**
+ * Labelled illustrations for projects whose screenshots cannot be published.
+ * None is in use: Fasteign had one until it went public in December 2026.
+ */
+export const illustrations: Partial<Record<string, { Component: ComponentType; caption: string[] }>> = {};

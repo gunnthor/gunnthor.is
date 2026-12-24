@@ -191,11 +191,11 @@ export const projects: Project[] = [
     altTitle: "Fasteignir",
     kind: "Property data",
     tagline:
-      "Every registered home sale in the Reykjavík capital region, on a map, with a valuation that shows its evidence.",
+      "Home sales and homes for sale in the Reykjavík capital region, with valuations, renovation histories read from the ads, and alerts for areas you draw.",
     summary:
-      "Property prices are usually discussed through asking prices and anecdotes. HMS publishes every registered purchase agreement, which is a far better answer to ‘what do homes here actually sell for’, if you can get at it.",
+      "Property prices are usually discussed through asking prices and anecdotes. HMS publishes every registered purchase agreement, which is a far better answer to ‘what do homes here actually sell for’, if you can get at it. And when you are house hunting, whether the roof, windows and pipes have been renewed is buried in each advertisement's text, if it is mentioned at all.",
     built:
-      "An Icelandic-language site and the data platform under it. A postcode map of actual sales, market charts, side-by-side area comparisons and the sales history of any property. A valuation for any address that lists its comparable sales and their weights. Accounts with saved properties and valuation alerts. Underneath, a worker on its own server loads the official registers into PostgreSQL every day and keeps the valuation model trained.",
+      "An Icelandic-language site and the data platform under it. Anyone can use the sales map, market charts, area comparisons, the sales history of any property and a valuation for any address that shows its comparable sales. Signed-in users also get the homes for sale: advertisements valued beside their asking price, and the renovations and features their text mentions turned into filters, such as a roof replaced in the last ten years or a lift. Draw a circle or polygon on the map, save it with its filters as a watch, and get notified when a matching home is advertised. A 20-year maintenance planner splits planned work and its payments between the flats in a building. Underneath, a worker on its own server loads the official registers into PostgreSQL every day, reads new advertisements every three hours and keeps the valuation model trained.",
     interesting:
       "Every model had to earn its place. The first estimate was plain comparable sales, and each model since has been tested against it on sales it never saw. A ridge regression lost and stayed out. Boosted trees then won in all eight quarters of a rolling backtest, a random forest did better still, and adding each home's official assessment and floor brought the median error down to about 4.4%. The comparables still sit beside every estimate as its evidence.",
     insight:
@@ -223,6 +223,11 @@ export const projects: Project[] = [
         title: "The evidence stays on screen",
         body: "The estimate is now 90% forest and 10% comparables, and reads each home's official assessment and floor: a 4.43% median error against 4.96% for the earlier half-and-half blend, better in every quarter. The valuation page still shows the comparables and the forest beside the combined figure, and a weekly job reruns the comparison.",
         source: "docs/VALUATION_MODEL.md, All three side by side (D38); Fasteignamat and floor (D42)",
+      },
+      {
+        title: "Unknown is not unrenovated",
+        body: "Renovations are read from an advertisement's own text with rules and dictionaries, no language model, so the same text always gives the same claims: which part, what was done, when, and how clearly the text says it. Painting never counts as a replacement and partial work never counts. A home whose advertisement says nothing is unknown, never ‘not renovated’, and a filter leaves it out unless you ask to include missing data.",
+        source: "docs/RENOVATION_EXTRACTION.md, Claim fields; Approach. lib/renovation-filters.ts",
       },
       {
         title: "Small samples stay quiet",

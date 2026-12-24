@@ -63,8 +63,9 @@ and any credit or note that was visible in the app.
   1000 px), which narrow screens get instead.
 - Keep map attribution: copy it into `credit` exactly as the app shows it.
 - Do not publish screenshots that show third-party imagery (photos, memes) or
-  projects that are not public. Use an illustration labelled as one instead,
-  like `FasteignIllustration.tsx`.
+  projects that are not public. Use an illustration labelled as one instead
+  (`illustrations` in `shots.ts`; Fasteign had one before it went public, see
+  `src/components/FasteignIllustration.tsx` in commit d8e7003).
 - Recapture when the app changes visibly, and update `captured`.
 
 ## The GitHub snapshot
