@@ -80,8 +80,8 @@ export const habits: {
     evidence: [{ slug: "nafnaval", label: "Nafnaval" }],
   },
   {
-    title: "Keep the simpler model when it wins.",
-    body: "Fasteign tested a ridge regression against plain comparable sales on a time-separated holdout. The regression lost, so it stayed out of the product.",
+    title: "Make the model beat the baseline.",
+    body: "Fasteign's valuation started as plain comparable sales, and every model since has had to beat it on sales it never saw. A ridge regression lost and stayed out. A random forest won, and the comparables still sit beside every estimate.",
     evidence: [{ slug: "fasteign", label: "Fasteign" }],
   },
 ];

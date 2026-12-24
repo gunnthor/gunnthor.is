@@ -73,7 +73,65 @@ export type Project = {
   syncGithub?: boolean;
 };
 
+/**
+ * Ranked, strongest first, in the order Gunnþór set in December 2026.
+ * Placement follows rank: the top five fill the gallery and the rest are
+ * workbench rows, except MemeGuessr, which stays off the homepage (commit
+ * 0bb8fcf). SpinPage must stay in the gallery.
+ */
 export const projects: Project[] = [
+  {
+    slug: "cs2-performance-analyzer",
+    title: "CS2 Performance Analyzer",
+    altTitle: "CS2 Performance Analytics",
+    kind: "Game analytics",
+    tagline:
+      "Upload a Counter-Strike 2 match recording and get every round back as a 2D and 3D replay, with statistics and coaching.",
+    summary:
+      "A scoreboard says how a match ended, but very little about how it went. The demo file holds every round, duel and decision behind the result, if something can turn it into a picture you can learn from.",
+    built:
+      "A hosted site with Steam sign-in, a demo importer and a background worker. Each match becomes a scoreboard checked against Valve's own, a 2D replay, and a 3D replay inside the map's real walls where you can watch through any player's eyes and see who could see whom. On top sit a read of how the team played each round, coaching across matches on aim, movement, duels, trades, grenades and economy, and an AI coach for single rounds.",
+    interesting:
+      "Nothing on screen is a guess. A match earns a Verified badge only when its computed scoreboard equals Valve's own, and the coaching is a statistical comparison of a player's own matches with fixed wording, so the same matches always give the same page. The AI coach follows the same rule: it reads the round written out as numbered facts and has to answer by citing them, so every time and figure it shows comes from the replay, not from the model.",
+    insight:
+      "The AI coach has to answer by citing numbered facts from the replay, so no time or figure on screen is the model's own.",
+    stack: ["Next.js", "TypeScript", "three.js", "demoparser2"],
+    status: "Live",
+    facts: [
+      { label: "Input", value: "One demo file per match" },
+      { label: "Replay", value: "2D and 3D, with line of sight" },
+      { label: "Sign-in", value: "Through Steam's own page" },
+    ],
+    live: "https://cs.gunnthor.is",
+    placement: "flagship",
+    decisions: [
+      {
+        title: "A badge earned by comparison",
+        body: "A Valve match gets a Verified badge only when computed kills, assists, deaths, headshots and score match Valve's own summary. Without that comparison, the dashboard does not claim the match is verified.",
+        source: "README, What you get",
+      },
+      {
+        title: "The coach has to cite the replay",
+        body: "Coaching across matches is arithmetic with fixed text and needs no model. The one AI feature, a coach for a single round, gets the round written out as facts with ids and must answer in a fixed format that names them. Every time and figure on screen is taken from those facts, never from the model's own words. It runs only when asked, and its notes are stored so a round is never paid for twice.",
+        source: "ARCHITECTURE.md, D18. Coaching is a statistical comparison, not a model; D23. The AI coach is a model, on request, fed only the app's own facts",
+      },
+      {
+        title: "Duels read at full rate, with real walls",
+        body: "Crosshair placement, time to damage, counter-strafing and trade chances need every tick around a fight, and whether anything solid stood between two players. The parser reads those ticks a second time, only around shots, hits and kills, and checks line of sight against the map's own collision shapes. It adds about two seconds to a match.",
+        source: "ARCHITECTURE.md, D22. Duels are read from the demo at its full rate, with the map's real line of sight",
+      },
+      {
+        title: "Store counts, calculate rates",
+        body: "The database keeps additive counters for each player, match and side. Rates such as average damage per round are calculated from those counters when read, so a short match does not carry the same weight as a long one and formula changes do not require parsing every demo again.",
+        source: "ARCHITECTURE.md, D3. Store counters, derive rates",
+      },
+      {
+        title: "The map is made of footsteps",
+        body: "The replay never ships Valve's radar artwork. Its map starts as the ground players covered across every imported demo of that map, so more demos fill in more of it. A map with one floor above another, such as Nuke, is found from player heights rather than written into the code, and drawn as two floors side by side.",
+        source: "README, The map in the round replay; ARCHITECTURE.md, D8. No bundled Valve artwork; the map is drawn from the demos",
+      },
+    ],
+  },
   {
     slug: "sagas-of-blood-and-fire",
     title: "Sagas of Blood & Fire",
@@ -128,144 +186,58 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "iceland-live",
-    title: "Iceland Live",
-    kind: "Live map",
+    slug: "fasteign",
+    title: "Fasteign",
+    altTitle: "Fasteignir",
+    kind: "Property data",
     tagline:
-      "A real-time map of earthquakes, volcanic systems and official warnings around Iceland.",
+      "Every registered home sale in the Reykjavík capital region, on a map, with a valuation that shows its evidence.",
     summary:
-      "Veðurstofan publishes everything needed to follow what the ground is doing, but spread across feeds and pages. A raw count also says very little: twenty earthquakes is an ordinary day in one place and a warning sign in another.",
+      "Property prices are usually discussed through asking prices and anecdotes. HMS publishes every registered purchase agreement, which is a far better answer to ‘what do homes here actually sell for’, if you can get at it.",
     built:
-      "The homepage is the application: a dark map of every recorded earthquake in the chosen window, with official warnings, volcanic systems, Reykjanes lava fields, radar interferograms, air quality, road cameras and IMO's dispersal simulations layered on top.",
+      "An Icelandic-language site and the data platform under it. A postcode map of actual sales, market charts, side-by-side area comparisons and the sales history of any property. A valuation for any address that lists its comparable sales and their weights. Accounts with saved properties and valuation alerts. Underneath, a worker on its own server loads the official registers into PostgreSQL every day and keeps the valuation model trained.",
     interesting:
-      "It compares each region only with its own past, so activity is ranked by how unusual it is for that place rather than by raw volume. The written summary is generated deterministically from the data with no language model, and anything that is a model rather than a measurement says so before it shows a number.",
+      "Every model had to earn its place. The first estimate was plain comparable sales, and each model since has been tested against it on sales it never saw. A ridge regression lost and stayed out. Boosted trees then won in all eight quarters of a rolling backtest, a random forest did better still, and adding each home's official assessment and floor brought the median error down to about 4.4%. The comparables still sit beside every estimate as its evidence.",
     insight:
-      "Each region is compared only with its own past, so activity is ranked by how unusual it is there, not by raw count.",
-    stack: ["Next.js", "TypeScript", "MapLibre", "Tailwind CSS"],
+      "Every model had to beat plain comparable sales on sales it never saw. A ridge regression lost; a random forest won.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "MapLibre"],
     status: "Live",
     facts: [
-      { label: "Source", value: "Veðurstofa Íslands" },
-      { label: "Windows", value: "1 hour to 30 days" },
-      { label: "Summary", value: "Deterministic, no LLM" },
+      { label: "Source", value: "HMS purchase agreements" },
+      // README: "106,963 eligible Capital Region rows" in the current snapshot.
+      { label: "Sales", value: "About 107,000 in the region" },
+      // docs/VALUATION_MODEL.md, Fasteignamat and floor (D42): 4.43% MdAPE.
+      { label: "Valuation", value: "4.4% median error" },
+      { label: "Language", value: "Icelandic" },
     ],
-    repo: "https://github.com/gunnthor/iceland-live",
-    live: "https://live.gunnthor.is",
+    repo: "https://github.com/gunnthor/Fasteignir",
+    live: "https://fasteign.gunnthor.is",
     placement: "flagship",
     decisions: [
       {
-        title: "CSV over GeoJSON, on purpose",
-        body: "IMO's CSV carries two fields the GeoJSON leaves out: the review status of each event and the magnitude scale. Both are worth showing, so the map reads the CSV, and columns are matched by name rather than position.",
-        source: "README, Data sources: Earthquakes",
+        title: "A model has to beat the baseline",
+        body: "The live estimate started as comparable sales, with a median error of 5.8% across eight quarters, each valued only from sales registered before it began. A ridge regression lost to that baseline on a time-separated holdout and was never deployed. Boosted trees beat it in every quarter, for flats and houses alike, and a random forest did better still and replaced them.",
+        source: "docs/VALUATION_MODEL.md, Evidence; Not used, and why; Gradient boosting investigation. README, Model experiment",
       },
       {
-        title: "A fixed depth is not a precise one",
-        body: "Some depths are assigned by an operator and arrive with an uncertainty of exactly zero. They are shown as ‘10.0 km (fixed)’ with an explanation, instead of looking like the most precise readings on the map.",
-        source: "README, Per-event uncertainties, and the units problem",
+        title: "The evidence stays on screen",
+        body: "The estimate is now 90% forest and 10% comparables, and reads each home's official assessment and floor: a 4.43% median error against 4.96% for the earlier half-and-half blend, better in every quarter. The valuation page still shows the comparables and the forest beside the combined figure, and a weekly job reruns the comparison.",
+        source: "docs/VALUATION_MODEL.md, All three side by side (D38); Fasteignamat and floor (D42)",
       },
       {
-        title: "No clustering",
-        body: "A 30-day window is about 2,800 points. One WebGL layer draws them without effort, and clustering would hide the very thing the map is for: the shape of a swarm. The app has four runtime dependencies in total.",
-        source: "README, Stack",
+        title: "Small samples stay quiet",
+        body: "No price is shown for fewer than five sales, and there is a warning under ten. Shared cards apply the same rule as the app.",
+        source: "README, Available now",
       },
       {
-        title: "A simulation is not a forecast",
-        body: "IMO runs dispersal models for selected volcanoes several times a day, whether or not anything is happening. The panel says so before it lists anything, and every row shows the plume height as an assumption the model was given.",
-        source: "README, Scientific integrity",
+        title: "Assumptions are written down",
+        body: "The official field descriptions omit the monetary unit, so values are scaled by 1,000 based on the observed source scale. The assumption is stated, and it waits for confirmation from the data owner before a wider launch.",
+        source: "README, Data and methodology",
       },
       {
-        title: "Arithmetic, not interpretation",
-        body: "Regional observations state the numbers they came from and can show their own method. A test fails if any generated sentence contains predictive or hazard language such as ‘imminent’ or ‘evacuate’.",
-        source: "README, Scientific integrity",
-      },
-    ],
-  },
-  {
-    slug: "vindur",
-    title: "Vindur",
-    altTitle: "wind-reykjavik",
-    kind: "Weather map",
-    tagline:
-      "Live wind over the Reykjavík capital region, drawn as particles and scored against real observations.",
-    summary:
-      "A 2 km forecast field animated as particles, with Veðurstofan weather stations laid on top. The animation is not the point. Seeing at a glance where the forecast and the actual measurements disagree is the point.",
-    built:
-      "A keyless map with no npm dependencies. The model grid comes from Open-Meteo's DMI Harmonie run, the station readings come straight from Veðurstofan, and a scrubber runs from 24 hours back to 48 hours ahead.",
-    interesting:
-      "It grades itself. An accuracy tab compares every station against the model interpolated to that station's exact coordinates, reporting bias, MAE and RMSE, including the rounds where the model is wrong. And a rule worth stating: scrub away from now and the station markers switch to model values and say so, because a stale reading should never be dressed up as a forecast.",
-    insight:
-      "It grades itself: every station is checked against the model at its exact coordinates, with bias, MAE and RMSE on show.",
-    stack: ["JavaScript", "Leaflet", "Canvas", "Node"],
-    status: "Live",
-    facts: [
-      { label: "Model", value: "DMI Harmonie, about 2 km" },
-      { label: "Observations", value: "19 Veðurstofan stations" },
-      { label: "Window", value: "24 h back, 48 h ahead" },
-    ],
-    repo: "https://github.com/gunnthor/wind-reykjavik",
-    live: "https://wind-reykjavik.vercel.app",
-    placement: "flagship",
-    decisions: [
-      {
-        title: "A stale reading is not a forecast",
-        body: "Observations only exist for the present. Scrub away from now and the station points switch to model values, and the interface says so.",
-        source: "README, What's on screen",
-      },
-      {
-        title: "Pressure was built, then removed",
-        body: "Across a 60 km box, mean sea-level pressure varies by under 1 hPa, so the layer was a flat grey wash. It moved to the meteogram, where the trend is the whole point of a barometer.",
-        source: "README, What's on screen",
-      },
-      {
-        title: "Isotherms instead of a colour flood",
-        body: "A fixed diverging temperature scale flooded the map, so temperature is carried by isotherms every 2 °C, with the freezing line picked out brighter.",
-        source: "README, What's on screen",
-      },
-      {
-        title: "A server for one missing header",
-        body: "Veðurstofan's station feed sends no CORS header, so the browser cannot read it directly. A small Node server relays it and keeps the accuracy log.",
-        source: "README, Observations: Veðurstofa Íslands",
-      },
-    ],
-  },
-  {
-    slug: "nafnaval",
-    title: "Nafnaval",
-    kind: "Reference site",
-    tagline:
-      "Every name in the Icelandic name register, broken into the parts it is built from.",
-    summary:
-      "Icelandic names are compounds. Þórbjörg is Þór plus björg. That structure is the interesting part, and nothing online let you follow a single element from one name to the next.",
-    built:
-      "A static site covering the whole mannanafnaskrá: meaning, declension, categories, and how many people carry each name. Every element gets its own page, so you can start at a name and end up somewhere unexpected.",
-    interesting:
-      "Meaning resolves through a strict precedence chain: hand-written cited entries first, then a lexicon of roughly 215 Old Norse elements sourced to public-domain dictionaries, and only then AI-drafted text, which stays quarantined behind an óstaðfest badge and is never merged into the cited data. The model fills gaps; it does not get to launder itself into a source.",
-    insight:
-      "AI-drafted meanings are never merged into the cited data. They stay behind an óstaðfest (unconfirmed) badge.",
-    stack: ["Astro", "TypeScript", "Static generation"],
-    status: "Live",
-    facts: [
-      { label: "Pages", value: "About 6,000, prerendered" },
-      { label: "Lexicon", value: "About 215 Old Norse elements" },
-      { label: "Client JS", value: "One filtering island" },
-    ],
-    repo: "https://github.com/gunnthor/Nafnaval",
-    live: "https://nafn.gunnthor.is",
-    placement: "feature",
-    decisions: [
-      {
-        title: "A strict order of trust",
-        body: "Meaning comes from hand-written cited entries first, then a lexicon sourced to Zoëga (1910) and Cleasby-Vigfusson (1874), then AI drafts marked óstaðfest, and finally ‘not recorded’. Lower levels never overwrite higher ones.",
-        source: "README, Hvernig merkingar verða til",
-      },
-      {
-        title: "Tag the element, not the name",
-        body: "A category added to an element such as þór applies to every name that contains it, so one decision reaches hundreds of pages.",
-        source: "README, Hvernig merkingar verða til",
-      },
-      {
-        title: "Builds never call the sources",
-        body: "Bearer counts alone take about 11,000 requests to Þjóðskrá, so data is fetched deliberately and committed. Separate source tests check that upstream APIs still return the shapes the scripts expect, and treat a 429 as inconclusive rather than a failure.",
-        source: "README, Skipanir; Heimildir og leyfi; Hýsing",
+        title: "A failed refresh changes nothing",
+        body: "Every row keeps its source timestamp, hash, original fields and normalised audit reasons. The daily refresh ingests and builds into a folder that is not live and only then switches over, so a failed ingestion or build leaves the running site untouched.",
+        source: "README, Data and methodology; Deploy and automatic refresh",
       },
     ],
   },
@@ -323,51 +295,44 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "fasteign",
-    title: "Fasteign",
-    altTitle: "Fasteignir",
-    kind: "Data explorer",
+    slug: "nafnaval",
+    title: "Nafnaval",
+    kind: "Reference site",
     tagline:
-      "A map-first explorer of actual property sales in the Reykjavík capital region.",
+      "Every name in the Icelandic name register, broken into the parts it is built from.",
     summary:
-      "Property prices are usually discussed through asking prices and anecdotes. HMS publishes every registered purchase agreement, which is a far better answer to ‘what do homes here actually sell for’, if you can get at it.",
+      "Icelandic names are compounds. Þórbjörg is Þór plus björg. That structure is the interesting part, and nothing online let you follow a single element from one name to the next.",
     built:
-      "An Icelandic-language site with a postcode choropleth of the capital region, filters for period, type, size, rooms and build year, market charts, and an address lookup that estimates a value from comparable sales and shows every comparable and its weight.",
+      "A static site covering the whole mannanafnaskrá: meaning, declension, categories, and how many people carry each name. Every element gets its own page, so you can start at a name and end up somewhere unexpected.",
     interesting:
-      "The simpler model won. A ridge hedonic regression was tested on a time-separated holdout against the comparable-sales baseline and lost clearly, so it stays out of the product. Ingestion keeps source hashes and audit reasons for every row, and the unit assumption in the source data is written down rather than quietly applied.",
+      "Meaning resolves through a strict precedence chain: hand-written cited entries first, then a lexicon of roughly 215 Old Norse elements sourced to public-domain dictionaries, and only then AI-drafted text, which stays quarantined behind an óstaðfest badge and is never merged into the cited data. The model fills gaps; it does not get to launder itself into a source.",
     insight:
-      "The simpler model won: a ridge regression lost to comparable sales on a time-separated holdout, so it stayed out of the product.",
-    stack: ["Next.js", "TypeScript", "MapLibre", "Recharts"],
-    status: "In progress",
-    statusNote: "Not publicly launched",
+      "AI-drafted meanings are never merged into the cited data. They stay behind an óstaðfest (unconfirmed) badge.",
+    stack: ["Astro", "TypeScript", "Static generation"],
+    status: "Live",
     facts: [
-      { label: "Source", value: "HMS purchase agreements" },
-      // METHODOLOGY.md: "106,963 eligible Capital Region rows" in the current snapshot.
-      { label: "Sales", value: "About 107,000 in the region" },
-      { label: "Language", value: "Icelandic" },
+      { label: "Pages", value: "About 6,000, prerendered" },
+      { label: "Lexicon", value: "About 215 Old Norse elements" },
+      { label: "Client JS", value: "One filtering island" },
     ],
-    repo: "https://github.com/gunnthor/Fasteignir",
-    placement: "brief",
+    repo: "https://github.com/gunnthor/Nafnaval",
+    live: "https://nafn.gunnthor.is",
+    placement: "feature",
     decisions: [
       {
-        title: "The baseline beat the model",
-        body: "On 5,281 paired predictions from a time-separated holdout, comparable sales beat a ridge hedonic regression: a median absolute percentage error of about 6.3% against 12.4%. The regression is not deployed, and the evaluation says plainly that one split is not a guarantee.",
-        source: "README, Model experiment",
+        title: "A strict order of trust",
+        body: "Meaning comes from hand-written cited entries first, then a lexicon sourced to Zoëga (1910) and Cleasby-Vigfusson (1874), then AI drafts marked óstaðfest, and finally ‘not recorded’. Lower levels never overwrite higher ones.",
+        source: "README, Hvernig merkingar verða til",
       },
       {
-        title: "Small samples stay quiet",
-        body: "No price is shown for fewer than five sales, and there is a warning under ten. Shared cards apply the same rule as the app.",
-        source: "README, Available now",
+        title: "Tag the element, not the name",
+        body: "A category added to an element such as þór applies to every name that contains it, so one decision reaches hundreds of pages.",
+        source: "README, Hvernig merkingar verða til",
       },
       {
-        title: "Assumptions are written down",
-        body: "The official field descriptions omit the monetary unit, so values are scaled by 1,000 based on the observed source scale. The assumption is stated, and it waits for confirmation from the data owner before public launch.",
-        source: "README, Data and methodology",
-      },
-      {
-        title: "Ingestion leaves an audit trail",
-        body: "Every row keeps its source timestamp, hash, original fields and normalised audit reasons. A daily job tests, ingests and builds, and leaves the existing site untouched if any step fails.",
-        source: "README, Data and methodology; Deploy and automatic refresh",
+        title: "Builds never call the sources",
+        body: "Bearer counts alone take about 11,000 requests to Þjóðskrá, so data is fetched deliberately and committed. Separate source tests check that upstream APIs still return the shapes the scripts expect, and treat a 429 as inconclusive rather than a failure.",
+        source: "README, Skipanir; Heimildir og leyfi; Hýsing",
       },
     ],
   },
@@ -399,6 +364,106 @@ export const projects: Project[] = [
     syncGithub: false,
   },
   {
+    slug: "iceland-live",
+    title: "Iceland Live",
+    kind: "Live map",
+    tagline:
+      "A real-time map of earthquakes, volcanic systems and official warnings around Iceland.",
+    summary:
+      "Veðurstofan publishes everything needed to follow what the ground is doing, but spread across feeds and pages. A raw count also says very little: twenty earthquakes is an ordinary day in one place and a warning sign in another.",
+    built:
+      "The homepage is the application: a dark map of every recorded earthquake in the chosen window, with official warnings, volcanic systems, Reykjanes lava fields, radar interferograms, air quality, road cameras and IMO's dispersal simulations layered on top.",
+    interesting:
+      "It compares each region only with its own past, so activity is ranked by how unusual it is for that place rather than by raw volume. The written summary is generated deterministically from the data with no language model, and anything that is a model rather than a measurement says so before it shows a number.",
+    insight:
+      "Each region is compared only with its own past, so activity is ranked by how unusual it is there, not by raw count.",
+    stack: ["Next.js", "TypeScript", "MapLibre", "Tailwind CSS"],
+    status: "Live",
+    facts: [
+      { label: "Source", value: "Veðurstofa Íslands" },
+      { label: "Windows", value: "1 hour to 30 days" },
+      { label: "Summary", value: "Deterministic, no LLM" },
+    ],
+    repo: "https://github.com/gunnthor/iceland-live",
+    live: "https://live.gunnthor.is",
+    placement: "brief",
+    decisions: [
+      {
+        title: "CSV over GeoJSON, on purpose",
+        body: "IMO's CSV carries two fields the GeoJSON leaves out: the review status of each event and the magnitude scale. Both are worth showing, so the map reads the CSV, and columns are matched by name rather than position.",
+        source: "README, Data sources: Earthquakes",
+      },
+      {
+        title: "A fixed depth is not a precise one",
+        body: "Some depths are assigned by an operator and arrive with an uncertainty of exactly zero. They are shown as ‘10.0 km (fixed)’ with an explanation, instead of looking like the most precise readings on the map.",
+        source: "README, Per-event uncertainties, and the units problem",
+      },
+      {
+        title: "No clustering",
+        body: "A 30-day window is about 2,800 points. One WebGL layer draws them without effort, and clustering would hide the very thing the map is for: the shape of a swarm. The app has four runtime dependencies in total.",
+        source: "README, Stack",
+      },
+      {
+        title: "A simulation is not a forecast",
+        body: "IMO runs dispersal models for selected volcanoes several times a day, whether or not anything is happening. The panel says so before it lists anything, and every row shows the plume height as an assumption the model was given.",
+        source: "README, Scientific integrity",
+      },
+      {
+        title: "Arithmetic, not interpretation",
+        body: "Regional observations state the numbers they came from and can show their own method. A test fails if any generated sentence contains predictive or hazard language such as ‘imminent’ or ‘evacuate’.",
+        source: "README, Scientific integrity",
+      },
+    ],
+  },
+  {
+    slug: "vindur",
+    title: "Vindur",
+    altTitle: "wind-reykjavik",
+    kind: "Weather map",
+    tagline:
+      "Live wind over the Reykjavík capital region, drawn as particles and scored against real observations.",
+    summary:
+      "A 2 km forecast field animated as particles, with Veðurstofan weather stations laid on top. The animation is not the point. Seeing at a glance where the forecast and the actual measurements disagree is the point.",
+    built:
+      "A keyless map with no npm dependencies. The model grid comes from Open-Meteo's DMI Harmonie run, the station readings come straight from Veðurstofan, and a scrubber runs from 24 hours back to 48 hours ahead.",
+    interesting:
+      "It grades itself. An accuracy tab compares every station against the model interpolated to that station's exact coordinates, reporting bias, MAE and RMSE, including the rounds where the model is wrong. And a rule worth stating: scrub away from now and the station markers switch to model values and say so, because a stale reading should never be dressed up as a forecast.",
+    insight:
+      "It grades itself: every station is checked against the model at its exact coordinates, with bias, MAE and RMSE on show.",
+    stack: ["JavaScript", "Leaflet", "Canvas", "Node"],
+    status: "Live",
+    facts: [
+      { label: "Model", value: "DMI Harmonie, about 2 km" },
+      { label: "Observations", value: "19 Veðurstofan stations" },
+      { label: "Window", value: "24 h back, 48 h ahead" },
+    ],
+    repo: "https://github.com/gunnthor/wind-reykjavik",
+    live: "https://wind-reykjavik.vercel.app",
+    placement: "brief",
+    decisions: [
+      {
+        title: "A stale reading is not a forecast",
+        body: "Observations only exist for the present. Scrub away from now and the station points switch to model values, and the interface says so.",
+        source: "README, What's on screen",
+      },
+      {
+        title: "Pressure was built, then removed",
+        body: "Across a 60 km box, mean sea-level pressure varies by under 1 hPa, so the layer was a flat grey wash. It moved to the meteogram, where the trend is the whole point of a barometer.",
+        source: "README, What's on screen",
+      },
+      {
+        title: "Isotherms instead of a colour flood",
+        body: "A fixed diverging temperature scale flooded the map, so temperature is carried by isotherms every 2 °C, with the freezing line picked out brighter.",
+        source: "README, What's on screen",
+      },
+      {
+        title: "A server for one missing header",
+        body: "Veðurstofan's station feed sends no CORS header, so the browser cannot read it directly. A small Node server relays it and keeps the accuracy log.",
+        source: "README, Observations: Veðurstofa Íslands",
+      },
+    ],
+  },
+  {
     slug: "memeguessr",
     title: "MemeGuessr",
     kind: "Game",
@@ -406,7 +471,7 @@ export const projects: Project[] = [
     summary:
       "Everyone recognises the meme. Almost nobody can place the year. That gap between instant recognition and total vagueness is the whole game.",
     built:
-      "Five rounds a game: see the meme, drag a timeline to the month you think it broke, and score by how close you were. A daily mode gives everyone the same memes, and results share as a spoiler-free grid with their own preview card.",
+      "Five rounds a game from a deck of 126 memes: see the meme, drag a timeline to the month you think it broke, and score by how close you were. A daily mode gives everyone the same memes, and results share as a spoiler-free grid with their own preview card. Two prototype spin-offs now sit beside it: Guess the Reaction, which hides a reaction meme behind a situation and five guesses, and Cursed Casting, which staffs a wedding with meme characters.",
     interesting:
       "It moves the guessing axis from space to time. Virality is a slope rather than a date, so scoring has to reward being roughly right: points fall off with a half-life of about 18 months instead of dropping to zero for a near miss.",
     insight:
@@ -415,59 +480,38 @@ export const projects: Project[] = [
     status: "Live",
     facts: [
       { label: "Format", value: "5 rounds, daily or random" },
+      { label: "Deck", value: "126 memes, 2005 to 2026" },
       { label: "Scoring", value: "Up to 5,000 per round" },
-      { label: "Sharing", value: "Grid plus preview card" },
     ],
     repo: "https://github.com/gunnthor/memeguessr",
     live: "https://www.memeguessr.com",
     placement: null,
   },
   {
-    slug: "cs2-performance-analyzer",
-    title: "CS2 Performance Analyzer",
-    altTitle: "CS2 Performance Analytics",
-    kind: "Game analytics",
+    slug: "file-change-notifier",
+    title: "File Change Notifier",
+    altTitle: "FileChangeNotify",
+    kind: "Desktop utility",
     tagline:
-      "A Counter-Strike 2 dashboard that turns match recordings into performance statistics and round replays.",
+      "Phone notifications when files change or new rows arrive in SQL Server.",
     summary:
-      "A scoreboard says how a match ended, but very little about how it went. Demo files contain the rounds, duels and decisions behind the result, if you can turn them into something readable.",
+      "Waiting for a download, an export or new database records should not mean staying at the desk and checking the same window. A notification makes it possible to step away.",
     built:
-      "A demo importer and dashboard with match history, per-map results, aim and utility statistics, opening duels, trades and clutches. A top-down replay lets you follow a round player by player, with routes, grenades and the bomb. Optional Steam and FACEIT connections add match discovery and ELO tracking.",
+      "A Python desktop app for Windows with two monitoring modes: folder changes and new SQL Server rows. It sends alerts through ntfy, keeps running in the system tray, and lets you filter incoming rows or include a column's value in the message.",
     interesting:
-      "The numbers have to survive being checked. When Valve's match summary is available, computed scoreboard totals are compared against it before a match earns a Verified badge. The database stores counts and derives rates when queried, so filtering across matches keeps the weighting right. Even the replay's map comes from the demos: it builds up from the places players actually walked.",
+      "The SQL monitor starts by recording a baseline, so existing rows do not trigger an alert. It detects the table's identity column, or a suitable integer key such as Dynamics AX/D365's RecId, to track new arrivals. Filters narrow which inserts count; updates to older rows do not trigger another notification.",
     insight:
-      "Scoreboard totals are checked against Valve's match summary, and replay maps are drawn from the demos themselves.",
-    stack: ["Next.js", "TypeScript", "SQLite", "demoparser2"],
+      "The SQL monitor records a baseline first, so existing rows do not trigger an alert.",
+    stack: ["Python", "SQL Server", "watchdog", "ntfy"],
     status: "Live",
+    statusNote: "Windows desktop app",
     facts: [
-      { label: "Input", value: "CS2 match demos" },
-      { label: "Replay", value: "Player routes and utility" },
-      { label: "Integrations", value: "Steam and FACEIT" },
+      { label: "Monitors", value: "Folders and SQL Server" },
+      { label: "Alerts", value: "Phone push via ntfy" },
+      { label: "Runs", value: "In the Windows system tray" },
     ],
-    live: "https://cs.gunnthor.is",
+    repo: "https://github.com/gunnthor/FileChangeNotify",
     placement: "brief",
-    decisions: [
-      {
-        title: "A badge earned by comparison",
-        body: "A Valve match gets a Verified badge only when computed kills, assists, deaths, headshots and score match Valve's own summary. Without that comparison, the dashboard does not claim the match is verified.",
-        source: "README, What you get",
-      },
-      {
-        title: "Store counts, calculate rates",
-        body: "The database keeps additive counters for each player, match and side. Rates such as average damage per round are calculated from those counters when read, so a short match does not carry the same weight as a long one and formula changes do not require parsing every demo again.",
-        source: "ARCHITECTURE.md, D3. Store counters, derive rates",
-      },
-      {
-        title: "A bad demo fails its own job",
-        body: "Each demo is parsed in a separate, short-lived process after a malformed file was found to crash the native parser. That keeps one failed import from taking down the worker, while the web app reads the shared database without doing the parsing itself.",
-        source: "ARCHITECTURE.md, Overview; D4. Parse in a child process",
-      },
-      {
-        title: "The map is made of footsteps",
-        body: "The replay draws its map from the places players walked across imported demos, without bundling Valve's radar artwork. More demos fill in more of the layout. The limits are explicit: unvisited areas are missing, and maps with multiple floors are drawn flat.",
-        source: "README, The map in the round replay; ARCHITECTURE.md, D8. No bundled Valve artwork; the map is drawn from the demos",
-      },
-    ],
   },
 ];
 

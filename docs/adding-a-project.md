@@ -20,7 +20,8 @@ site is a curated selection, not a mirror of the account.
 ## Steps
 
 1. Copy an existing entry in `projects.ts` and fill in every field (table below).
-   Array order is the numbering and the index order.
+   Array order is the numbering and the index order, and it is a ranking:
+   strongest first. Put a new project where it ranks, not at the end.
 2. Choose `placement`: `"flagship"` or `"feature"` for the screenshot gallery,
    `"brief"` for a compact workbench row, or `null` for the index only. The first
    gallery project gets the full-width feature treatment; the rest form pairs.

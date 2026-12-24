@@ -1,6 +1,8 @@
 import type { ComponentType } from "react";
 import type { StaticImageData } from "next/image";
 import { FasteignIllustration } from "@/components/FasteignIllustration";
+import cs2 from "./shots/cs2.webp";
+import cs2Detail from "./shots/cs2-detail.webp";
 import icelandLive from "./shots/iceland-live.webp";
 import icelandLiveDetail from "./shots/iceland-live-detail.webp";
 import nafnaval from "./shots/nafnaval.webp";
@@ -17,9 +19,9 @@ import vindurDetail from "./shots/vindur-detail.webp";
  * 1440 × 900 and 2× density. `detail` is a square crop of the same capture,
  * art-directed for narrow screens.
  *
- * Projects without a screenshot get an illustration instead: Fasteign is not
- * publicly launched, MemeGuessr's game screen shows third-party meme images,
- * and Landlíf's pages carry the organisation's photography.
+ * Three projects have no screenshot. Fasteign shows a schematic of its map
+ * and valuation instead, MemeGuessr's game screen shows third-party meme
+ * images, and Landlíf's pages carry the organisation's photography.
  */
 export type Shot = {
   wide: StaticImageData;
@@ -39,6 +41,13 @@ export const shots: Partial<Record<string, Shot>> = {
     alt: "Sagas of Blood & Fire after its October 2026 redesign: satellite imagery of Iceland scattered with round markers for battles, killings, burnings and raids, the story of Snorri Sturluson's assassination in 1241 open on a paper panel at the right, and a time dock of events from 875 to 1976 along the bottom.",
     captured: "2026-10-31",
     credit: "Imagery © Esri, Maxar, Earthstar Geographics · Glaciers © OpenStreetMap contributors",
+  },
+  "cs2-performance-analyzer": {
+    wide: cs2,
+    detail: cs2Detail,
+    alt: "The CS2 Analytics front page: the headline ‘Drop a demo. Watch every round. Know what to fix.’ beside a Sign in through Steam button, and a preview of the round replay with blue and orange players spread across a top-down map between bombsites A and B.",
+    captured: "2026-12-24",
+    note: "Signed-out front page",
   },
   "iceland-live": {
     wide: icelandLive,
@@ -76,6 +85,6 @@ export const shots: Partial<Record<string, Shot>> = {
 export const illustrations: Partial<Record<string, { Component: ComponentType; caption: string[] }>> = {
   fasteign: {
     Component: FasteignIllustration,
-    caption: ["Illustration, not a screenshot", "Fasteign is not publicly launched yet"],
+    caption: ["Illustration, not a screenshot", "Shapes and values are not real data"],
   },
 };

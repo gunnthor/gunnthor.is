@@ -1,6 +1,6 @@
 /**
- * A schematic, not a screenshot: Fasteign is not publicly launched, so its
- * plate is an illustration of the two ideas the app is built around. On the
+ * A schematic, not a screenshot: Fasteign's plate is an illustration of the
+ * two ideas the app is built around. On the
  * left, a choropleth of shaded areas. On the right, a valuation drawn as one
  * address linked to comparable sales, with line weight standing for how much
  * each comparable counts. No shapes, values or weights are real data.
