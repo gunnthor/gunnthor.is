@@ -69,6 +69,8 @@
 .action { gap: 8px; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 5px; transition: color var(--dur-fast) var(--ease-standard); }
 .action:hover, .link:hover { color: var(--accent); text-decoration-color: currentColor; }
 .link { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule-strong); }
+.btn-arrow { margin-left: 8px; font-size: 0.8125rem; transition: transform var(--dur-fast) var(--ease-standard); }
+.btn:hover .btn-arrow { transform: translate(1px, -1px); }
 .btn--quiet { background: var(--tint); color: var(--ink); }
 .btn--quiet:hover { background: var(--rule); }
 
@@ -124,8 +126,6 @@
 .dp-tidy { position: relative; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .dp-tidy::after { content: ""; position: absolute; inset: -14px -10px; }
 .dp-tidy:hover { color: var(--accent-deep); }
-.location-caption { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.75rem; color: var(--muted); }
-.location-cross { color: var(--accent); font-size: 1.125rem; }
 .hero-footnote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: clamp(48px, 6.5vw, 88px); padding: 20px 0; border-top: 1px solid var(--rule); font-size: 0.75rem; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-map-frame:not(.is-settled) .hm-dots:not(.is-live) circle { animation: hm-migrate 760ms var(--ease-out) backwards; animation-delay: calc(220ms + var(--r) * 18ms); }
@@ -271,7 +271,6 @@ a.shot-frame:hover img { transform: scale(1.025); }
   .hero-grid { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; }
   .hero h1 { font-size: clamp(3.3rem, 6vw, 4.25rem); }
   .hero-location { transform: none; }
-  .location-caption { display: none; }
   .project-card--featured { gap: 24px; padding: 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .project-card-copy > p.project-card-insight { display: none; }
   .project-card--featured .project-card-meta { gap: 6px 16px; }
@@ -333,7 +332,7 @@ a.shot-frame:hover img { transform: scale(1.025); }
   *, *::before, *::after { scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
   .btn, .shot-frame img, .dp-ring { transition: none; }
-  .btn:hover, a.shot-frame:hover img { transform: none; }
+  .btn:hover, a.shot-frame:hover img, .btn:hover .btn-arrow { transform: none; }
 }
 @media (forced-colors: active) {
   .wordmark-glyph i, .status::before, .dp-controls button[aria-pressed="true"]::before { background: CanvasText; }

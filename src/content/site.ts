@@ -53,7 +53,7 @@ export const site = {
     linkedin: "https://is.linkedin.com/in/gunnthor",
   },
   metaDescription:
-    "Gunnþór Karl Rafnsson works in data migration and builds maps and tools from Iceland's public data: earthquakes, sagas, wind, names and house sales.",
+    "Gunnþór Karl Rafnsson works in data migration and builds software from data: CS2 match replays, Iceland's sagas on a map, house prices, earthquakes and wind.",
 } as const;
 
 /**

@@ -55,7 +55,7 @@ export default async function CasePage({ params }: Props) {
             {project.altTitle ? <span>Also known as {project.altTitle}</span> : null}
           </p>
           <p className="lede">{project.tagline}</p>
-          <ProjectActions project={project} caseLink={false} />
+          <ProjectActions project={project} caseLink={false} primary />
         </header>
 
         <div className="wrap">

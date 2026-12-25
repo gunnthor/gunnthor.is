@@ -39,10 +39,27 @@ function External({ href, label, project }: { href: string; label: string; proje
 }
 
 /** Primary destinations for a project, in order of usefulness. */
-export function ProjectActions({ project, caseLink = true }: { project: Project; caseLink?: boolean }) {
+export function ProjectActions({
+  project,
+  caseLink = true,
+  primary = false,
+}: {
+  project: Project;
+  caseLink?: boolean;
+  /** Show the live site as a button that names its address, for case pages. */
+  primary?: boolean;
+}) {
   return (
     <div className="actions">
-      {project.live ? <External href={project.live} label="Live site" project={project} /> : null}
+      {project.live && primary ? (
+        <a href={project.live} className="btn" target="_blank" rel="noopener noreferrer">
+          Visit {new URL(project.live).host.replace(/^www\./, "")}
+          <span aria-hidden="true" className="btn-arrow">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : project.live ? (
+        <External href={project.live} label="Live site" project={project} />
+      ) : null}
       {caseLink && hasCasePage(project) ? (
         <Link href={`/projects/${project.slug}`} className="action action--next">
           Project notes

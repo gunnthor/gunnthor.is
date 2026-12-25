@@ -8,6 +8,10 @@ import { EMAIL, site } from "@/content/site";
 const selected = projects.filter((project) => project.placement === "flagship" || project.placement === "feature");
 const more = projects.filter((project) => project.placement === "brief");
 
+const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const count = (n: number) => NUMBER_WORDS[n] ?? String(n);
+const capitalise = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -59,7 +63,6 @@ export default function HomePage() {
             </div>
             <div className="hero-location">
               <HeroMap />
-              <p className="location-caption"><span className="location-cross" aria-hidden="true">+</span> A small corner of the internet, from Iceland.</p>
             </div>
           </div>
           <div className="hero-footnote meta">
@@ -72,7 +75,7 @@ export default function HomePage() {
           <div className="section-heading">
             <div>
               <p className="label">Selected work</p>
-              <h2 id="work-heading">Ideas made tangible.</h2>
+              <h2 id="work-heading">The {count(selected.length)} I would show first.</h2>
             </div>
             <p>Things I wanted to exist.{" "}<br />So I started building them.</p>
           </div>
@@ -85,7 +88,7 @@ export default function HomePage() {
           <div className="section-heading section-heading--small">
             <div>
               <p className="label">Also on the workbench</p>
-              <h2 id="workbench-heading">The curiosity continues.</h2>
+              <h2 id="workbench-heading">{capitalise(count(more.length))} more worth a look.</h2>
             </div>
             <Link href="/projects" className="action">Full project index</Link>
           </div>
@@ -124,8 +127,11 @@ export default function HomePage() {
         <section id="contact" className="contact wrap" aria-labelledby="contact-heading">
           <div>
             <p className="label">Say hello</p>
-            <h2 id="contact-heading">Good things start<br /><span>with a conversation.</span></h2>
-            <p>Data, AI, or something you found here. Happy to talk.</p>
+            <h2 id="contact-heading">Found something<br /><span>worth talking about?</span></h2>
+            <p>
+              Data, AI, a project on this page, or one you think I should build.
+              {EMAIL ? null : " For now, LinkedIn is the best way to reach me."}
+            </p>
           </div>
           <div className="contact-links">
             {EMAIL ? <a href={`mailto:${EMAIL}`} className="btn">Email me</a> : null}
