@@ -27,8 +27,8 @@ controls 14px, and secondary metadata and screenshot attribution 12–13px.
 ## Composition
 
 The main container is 1120px with responsive gutters of 22–64px. The hero pairs
-a two-line introduction with an Iceland dot map. On phones the map is omitted
-so the introduction and projects remain the priority. No portrait or avatar.
+a two-line introduction with an Iceland dot map. On phones the map sits below
+the introduction and its buttons, at most 340px wide. No portrait or avatar.
 
 Selected work uses one full-width feature followed by a two-column screenshot
 gallery. At 759px and below it becomes a single column. Screenshots have a
@@ -51,6 +51,24 @@ The full index keeps native `details` disclosures for projects without notes.
 - The existing map animation runs once; reduced-motion users get the finished
   shape without animation. Route transitions and hover movement also respect
   reduced motion.
+- The dot map is a small toy. Hovering with a mouse makes nearby dots lean
+  towards the pointer, and a dashed ring shows the reach of a grab. Dragging
+  carries a clump of dots; the dots around it stretch along and spring back.
+  Carried and dropped dots bump into the others instead of overlapping, and
+  dots pushed aside return home once the clump moves on. Dropped dots stay
+  put, the caption counts how many are out of place, and `Tidy up` glides
+  them home and confirms it.
+- Tapping the map, or the `Iceland`, `Gunnþór` and `Sorted` buttons, glides
+  every dot into that shape, sweeping west to east. `Sorted` packs each row of
+  the map into a bar and sorts the bars by length.
+- On touch screens a sideways drag pulls dots and a vertical swipe still
+  scrolls the page; a swipe that turns into a scroll puts the dots back.
+- The SVG stays hidden from assistive technology. The buttons are the
+  accessible way to rearrange it, focus stays on them after tidying, and the
+  caption is a polite live region. With reduced motion, rearranging is
+  instant, dropped dots do not glide and nothing leans on hover.
+- The simulation only runs while something moves (well under a millisecond a
+  frame) and always stops within three seconds of the last input.
 - No runtime data fetching, animation library, analytics or tracking.
 
 ## Maintenance

@@ -1,52 +1,35 @@
-import { PlayOnce } from "@/components/PlayOnce";
-import { KM2_PER_DOT, MAP_HEIGHT, MAP_WIDTH, countX, dotRows, graticule, outlinePath } from "@/lib/dot-map";
+import { DotPlay } from "@/components/DotPlay";
+import { KM2_PER_DOT, MAP_HEIGHT, MAP_WIDTH, graticule, outlinePath } from "@/lib/dot-map";
+import { buildShapes } from "@/lib/dot-shapes";
 
 /**
  * Iceland as a dot grid. Each row of dots starts packed to the left, a count
  * of the land at that latitude, then slides out to where that land actually
  * is. Server-rendered SVG with a CSS animation; the resting state is the map,
  * so reduced motion, print and no-CSS-animation all show the finished shape.
+ * After that, DotPlay lets visitors pull the dots around and rearrange them.
  */
 export function HeroMap() {
-  const rows = dotRows();
-  const total = rows.reduce((sum, row) => sum + row.xs.length, 0);
   const grid = graticule();
 
   return (
-    <figure className="hero-map">
-      <PlayOnce className="hero-map-frame">
-        <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} aria-hidden="true" focusable="false">
-          <g className="hm-grid">
-            <rect x={grid.left} y={grid.top} width={grid.right - grid.left} height={grid.bottom - grid.top} />
-            {grid.lats.map(({ lat, y }) => (
-              <g key={lat}>
-                <path d={`M${grid.left - 4} ${y}h4M${grid.right} ${y}h4`} />
-                <text x={grid.left - 6} y={y + 2.5} textAnchor="end">{lat}°</text>
-              </g>
-            ))}
-            {grid.lons.map(({ lon, x }) => (
-              <g key={lon}>
-                <path d={`M${x} ${grid.bottom}v4`} />
-                <text x={x} y={grid.bottom + 13} textAnchor="middle">{Math.abs(lon)}°W</text>
-              </g>
-            ))}
+    <DotPlay width={MAP_WIDTH} height={MAP_HEIGHT} dots={buildShapes()} km2PerDot={KM2_PER_DOT}>
+      <g className="hm-grid">
+        <rect x={grid.left} y={grid.top} width={grid.right - grid.left} height={grid.bottom - grid.top} />
+        {grid.lats.map(({ lat, y }) => (
+          <g key={lat}>
+            <path d={`M${grid.left - 4} ${y}h4M${grid.right} ${y}h4`} />
+            <text x={grid.left - 6} y={y + 2.5} textAnchor="end">{lat}°</text>
           </g>
-          <path className="hm-coast" d={outlinePath()} />
-          <g className="hm-dots">
-            {rows.map((row, r) => (
-              <g key={row.y} transform={`translate(0 ${row.y})`} style={{ "--r": r } as React.CSSProperties}>
-                {row.xs.map((x, k) => (
-                  <circle key={x} cx={x} r="2.4" style={{ "--dx": countX(k) - x } as React.CSSProperties} />
-                ))}
-              </g>
-            ))}
+        ))}
+        {grid.lons.map(({ lon, x }) => (
+          <g key={lon}>
+            <path d={`M${x} ${grid.bottom}v4`} />
+            <text x={x} y={grid.bottom + 13} textAnchor="middle">{Math.abs(lon)}°W</text>
           </g>
-        </svg>
-      </PlayOnce>
-      <figcaption>
-        <span>{total} dots. One place to call home.</span>
-        <span className="sr-only"> Each dot represents about {KM2_PER_DOT} km². Coastline: Natural Earth, public domain.</span>
-      </figcaption>
-    </figure>
+        ))}
+      </g>
+      <path className="hm-coast" d={outlinePath()} />
+    </DotPlay>
   );
 }

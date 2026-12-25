@@ -10,8 +10,9 @@ canonical domain is `https://www.gunnthor.is`.
 - Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS 4.
   The visual system lives in `src/app/globals.css`.
 - All routes are prerendered. Project notes use `generateStaticParams`.
-- Two small client components: `NavLink` marks the active route and `PlayOnce`
-  runs the Iceland dot-map animation once. No new client dependencies.
+- Three small client components: `NavLink` marks the active route, `PlayOnce`
+  runs the Iceland dot-map animation once, and `DotPlay` turns the dot map into
+  a toy (see below). No client dependencies beyond React.
 - System sans-serif for reading; self-hosted Newsreader for expressive type and
   Geist Mono for metadata. Font licences live in `src/app/_assets`.
 - No CMS, database, tracking or analytics. GitHub metadata is a committed
@@ -43,6 +44,12 @@ npm run sync:github
   `null` until its mailbox has been tested.
 - `src/components/HeroMap.tsx`: Iceland dot grid from Natural Earth geography;
   reduced-motion users see the finished shape immediately.
+- `src/components/DotPlay.tsx`, `src/lib/dot-sim.ts`, `src/lib/dot-shapes.ts`:
+  visitors can pull the hero dots out of place and rearrange the same dots
+  into Iceland, the name, or the map's rows sorted by length. The name is a
+  hand-drawn bitmap in `dot-shapes.ts`; the build fails if it ever needs more
+  dots than the map has. Feel constants (grab reach, springs, friction) sit at
+  the top of `dot-sim.ts`.
 - `src/content/github.json`: repository snapshot from `scripts/sync-github.ts`.
 
 ## Guides
