@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import { ViewTransition } from "react";
+import { preload } from "react-dom";
+import { ProjectClip } from "@/components/ProjectClip";
+import { clips } from "@/content/clips";
 import { hasCasePage, type Project } from "@/content/projects";
 import { illustrations, shots } from "@/content/shots";
 
@@ -79,21 +82,52 @@ type ShotProps = {
   /** Link the image to the case page. */
   linked?: boolean;
   eager?: boolean;
+  /** Show the screen recording instead of the screenshot, when there is one. Not with `linked`. */
+  motion?: boolean;
 };
 
+/** Non-breaking spaces keep the date on one line. */
+const shortDate = (iso: string) => captureDate.format(new Date(iso)).replaceAll(" ", NBSP);
+
 /**
- * A real screenshot with an honest caption, or an illustration where no
- * screenshot can be published. The same ViewTransition name is used on the
- * homepage and the case page, so the image carries across navigation.
+ * A screen recording or a real screenshot with an honest caption, or an
+ * illustration where no screenshot can be published. The same ViewTransition
+ * name is used on the homepage and the case page, so the image carries across
+ * navigation.
  */
-export function ProjectShot({ project, sizes, matted = false, linked = false, eager = false }: ShotProps) {
+export function ProjectShot({ project, sizes, matted = false, linked = false, eager = false, motion = false }: ShotProps) {
   const shot = shots[project.slug];
+  // A player cannot sit inside a link, so linked images stay still.
+  const clip = motion && !linked ? clips[project.slug] : undefined;
   const illustration = illustrations[project.slug];
   const href = linked && hasCasePage(project) ? `/projects/${project.slug}` : undefined;
+  const host = project.live ? new URL(project.live).host : null;
 
   let media: React.ReactNode;
   let caption: React.ReactNode[];
-  if (shot) {
+  let description: React.ReactNode = null;
+  if (clip) {
+    const descriptionId = `clip-${project.slug}`;
+    // The poster is the first thing seen, so it loads like the screenshot did.
+    if (eager) preload(clip.poster.src, { as: "image", fetchPriority: "high" });
+    media = (
+      <ProjectClip
+        mp4={clip.mp4}
+        webm={clip.webm}
+        poster={clip.poster.src}
+        width={clip.poster.width}
+        height={clip.poster.height}
+        label={`Screen recording of ${project.title}`}
+        describedBy={descriptionId}
+      />
+    );
+    description = (
+      <p id={descriptionId} className="sr-only">
+        {clip.description}
+      </p>
+    );
+    caption = ["Screen recording", host, shortDate(clip.captured), clip.note, clip.credit];
+  } else if (shot) {
     const {
       props: { srcSet: narrowSrcSet },
     } = getImageProps({ src: shot.detail, alt: "", sizes: "100vw" });
@@ -111,14 +145,7 @@ export function ProjectShot({ project, sizes, matted = false, linked = false, ea
         <img {...props} />
       </picture>
     );
-    caption = [
-      "Screenshot",
-      project.live ? new URL(project.live).host : null,
-      // Non-breaking spaces keep the date on one line.
-      captureDate.format(new Date(shot.captured)).replaceAll(" ", NBSP),
-      shot.note,
-      shot.credit,
-    ];
+    caption = ["Screenshot", host, shortDate(shot.captured), shot.note, shot.credit];
   } else if (illustration) {
     media = <illustration.Component />;
     caption = illustration.caption;
@@ -139,6 +166,7 @@ export function ProjectShot({ project, sizes, matted = false, linked = false, ea
       <ViewTransition name={`shot-${project.slug}`} share="shot">
         {frame}
       </ViewTransition>
+      {description}
       <figcaption>
         {caption.filter(Boolean).map((part) => (
           <span key={String(part)}>{part}</span>

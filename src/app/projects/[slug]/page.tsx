@@ -59,7 +59,7 @@ export default async function CasePage({ params }: Props) {
         </header>
 
         <div className="wrap">
-          <ProjectShot project={project} eager sizes="(min-width: 1248px) 1120px, (min-width: 641px) 90vw, 100vw" />
+          <ProjectShot project={project} eager motion sizes="(min-width: 1248px) 1120px, (min-width: 641px) 90vw, 100vw" />
         </div>
 
         <div className="wrap case-body">

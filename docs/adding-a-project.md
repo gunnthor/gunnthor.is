@@ -27,7 +27,8 @@ site is a curated selection, not a mirror of the account.
    gallery project gets the full-width feature treatment; the rest form pairs.
 3. Add `decisions` only when you have at least three verified ones. That is what
    gives a project its own page at `/projects/[slug]`.
-4. Add a screenshot if the project is a flagship or feature (see below).
+4. Add a screenshot if the project is a flagship or feature, and a screen
+   recording if it is also a website (see below).
 5. `npm run sync:github` to pick up the repository dates, then review the diff of
    `src/content/github.json`.
 6. Run the checks: `npm run typecheck && npm run lint && npm run build`.
@@ -67,6 +68,41 @@ and any credit or note that was visible in the app.
   (`illustrations` in `shots.ts`; Fasteign had one before it went public, see
   `src/components/FasteignIllustration.tsx` in commit d8e7003).
 - Recapture when the app changes visibly, and update `captured`.
+
+## Screen recordings
+
+A project page can open with a short, silent loop of the site in use instead
+of its screenshot. Only the featured websites in the homepage gallery get one
+(Gunnþór's rule): no recordings of desktop programs or of projects outside the
+gallery. The homepage always shows the still screenshots.
+
+Recordings are scripted, so they can be made again whenever a site changes.
+
+- Storyboards live in [`scripts/clips/storyboards.ts`](../scripts/clips/storyboards.ts):
+  one short sequence per project that ends where it began, 15 to 25 seconds.
+  The helpers in [`scripts/clips/kit.ts`](../scripts/clips/kit.ts) draw a cursor
+  and move it at a human pace.
+- Needs Google Chrome and ffmpeg (`winget install --id Gyan.FFmpeg -e`; set
+  `FFMPEG` to its full path if it is not on `PATH`).
+- `npm run clips -- <slug>` records one storyboard; `npm run clips` records all.
+  Each run writes `public/clips/<slug>-<yyyymmdd>.mp4` (H.264) and `.webm`
+  (AV1), deletes the previous dated pair, writes the poster to
+  `src/content/shots/<slug>-clip.webp`, and prints the path of a contact sheet.
+- The recorder raises the compression until the MP4 is at most 4 MB and the
+  WebM at most 3 MB. If a clip is over budget, shorten its storyboard.
+- Look at every frame of the contact sheet before committing: no names of
+  real people other than sample names, no listing photos or anything naming
+  an advertisement source, no saved searches or watches, no third-party
+  imagery. Keep map attribution in the caption.
+- Register the clip in [`src/content/clips.ts`](../src/content/clips.ts): file
+  names, capture date, note and credit, and a `description` that says what the
+  clip shows step by step. It is the text alternative for a silent video.
+- Sites that need a sign-in: set `signedIn: true` on the storyboard, run
+  `npm run clips -- --login` once and sign in on each tab of the window that
+  opens. The profile lives outside the repository, under
+  `%LOCALAPPDATA%\gunnthor-clips`. Mask names and personal data with the
+  storyboard's `css` or `init`.
+- `--headed` records in a visible window, for pages that need the GPU.
 
 ## The GitHub snapshot
 

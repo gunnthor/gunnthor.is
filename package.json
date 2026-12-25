@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "sync:github": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-github.ts"
+    "sync:github": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-github.ts",
+    "clips": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-clips.ts"
   },
   "dependencies": {
     "next": "16.3.2",
@@ -22,6 +23,7 @@
     "@types/react-dom": "^19.2.0",
     "eslint": "^9.36.0",
     "eslint-config-next": "16.3.2",
+    "playwright-core": "1.66.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3"
   }

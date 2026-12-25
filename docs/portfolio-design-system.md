@@ -69,6 +69,14 @@ The full index keeps native `details` disclosures for projects without notes.
   instant, dropped dots do not glide and nothing leans on hover.
 - The simulation only runs while something moves (well under a millisecond a
   frame) and always stops within three seconds of the last input.
+- Project pages for the featured websites open with a silent screen-recording
+  loop in place of the screenshot, with the recording's first frame as its
+  poster. It plays only while at least half of it is on screen and the tab is
+  visible, and one Pause / Play button stops or resumes it; a pause by hand
+  is never overridden. With reduced motion or Save-Data it does not start on
+  its own. Without JavaScript it is a plain video with native controls. The
+  video itself is not downloaded until it plays. A visually hidden
+  description says what the clip shows. The homepage keeps still screenshots.
 - No runtime data fetching, animation library, analytics or tracking.
 
 ## Maintenance

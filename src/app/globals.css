@@ -157,6 +157,11 @@
 .shot-frame { display: block; position: relative; background: var(--night); overflow: hidden; border: 1px solid #20282018; border-radius: 10px; }
 .shot-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 450ms var(--ease-out); }
 a.shot-frame:hover img { transform: scale(1.025); }
+.shot-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--night); }
+.clip-toggle { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: color-mix(in srgb, var(--night) 80%, transparent); color: var(--sheet); font-family: var(--font-mono); font-size: var(--text-meta); line-height: 1; cursor: pointer; backdrop-filter: blur(6px); transition: background var(--dur-fast) var(--ease-standard); }
+.clip-toggle:hover { background: var(--night); }
+.clip-toggle:focus-visible { outline: 2px solid var(--sheet); outline-offset: 2px; box-shadow: 0 0 0 5px var(--accent); }
+.clip-toggle svg { width: 11px; height: 11px; fill: currentColor; }
 .shot figcaption { margin-top: 10px; font-size: 0.75rem; line-height: 1.6; color: var(--muted); }
 .shot figcaption span + span::before { content: " · "; }
 .shot--matted .shot-frame { padding: 12px; background: var(--tint); }
@@ -327,11 +332,14 @@ a.shot-frame:hover img { transform: scale(1.025); }
 }
 @media (max-width: 640px) {
   .shot-frame img { aspect-ratio: 1; }
+  /* Icon only, so it covers less of a narrow recording. */
+  .clip-toggle { right: 8px; bottom: 8px; width: 44px; padding: 0; justify-content: center; }
+  .clip-toggle span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
-  .btn, .shot-frame img, .dp-ring { transition: none; }
+  .btn, .shot-frame img, .dp-ring, .clip-toggle { transition: none; }
   .btn:hover, a.shot-frame:hover img, .btn:hover .btn-arrow { transform: none; }
 }
 @media (forced-colors: active) {
@@ -339,6 +347,7 @@ a.shot-frame:hover img { transform: scale(1.025); }
   .hm-dots circle { fill: CanvasText; }
   .dp-ring { stroke: CanvasText; }
   .btn, .shot-frame, .project-card--featured { border: 1px solid ButtonText; }
+  .clip-toggle { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
 }
 @media print {
   .site-header, .hero-location, .site-footer, .contact-links { display: none; }
